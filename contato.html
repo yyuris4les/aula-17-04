@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contato — NexaDigital</title>
+  <link rel="stylesheet" href="/style.css" />
+  <style>
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 3rem;
+      align-items: start;
+    }
+    .contact-info { display: flex; flex-direction: column; gap: 1.25rem; }
+    .contact-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+    .contact-item-icon { font-size: 1.4rem; flex-shrink: 0; }
+    .contact-item-text { font-size: 0.85rem; color: var(--muted); }
+    .contact-item-label { color: var(--white); font-weight: 500; font-size: 0.9rem; margin-bottom: 0.2rem; }
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2.25rem;
+    }
+    .success-msg {
+      display: none;
+      background: rgba(124, 106, 247, 0.1);
+      border: 1px solid rgba(124, 106, 247, 0.3);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      color: var(--accent);
+      font-size: 0.9rem;
+      margin-top: 1rem;
+    }
+    @media (max-width: 700px) {
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="glow glow-1"></div>
+  <div class="glow glow-2"></div>
+
+  <nav>
+    <a href="/" class="nav-logo">Nexa<span>Digital</span></a>
+    <ul class="nav-links">
+      <li><a href="/">Início</a></li>
+      <li><a href="/sobre">Sobre</a></li>
+      <li><a href="/servicos">Serviços</a></li>
+      <li><a href="/contato" class="active">Contato</a></li>
+    </ul>
+  </nav>
+
+  <div class="hero">
+    <span class="hero-tag">Fale conosco</span>
+    <h1>Vamos construir algo <em>incrível juntos</em></h1>
+    <p>Conte seu projeto e retornaremos em até 24 horas com uma proposta personalizada.</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <section>
+    <div class="contact-grid">
+
+      <div class="contact-info">
+        <h2 style="margin-bottom: 0.5rem;">Informações</h2>
+        <p style="color:var(--muted); font-size:0.9rem; margin-bottom: 1rem;">Estamos disponíveis pelos canais abaixo.</p>
+
+        <div class="contact-item">
+          <span class="contact-item-icon">📧</span>
+          <div>
+            <div class="contact-item-label">E-mail</div>
+            <div class="contact-item-text">contato@nexadigital.com.br</div>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <span class="contact-item-icon">📞</span>
+          <div>
+            <div class="contact-item-label">Telefone</div>
+            <div class="contact-item-text">(83) 9 9999-0000</div>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <span class="contact-item-icon">📍</span>
+          <div>
+            <div class="contact-item-label">Endereço</div>
+            <div class="contact-item-text">Av. Epitácio Pessoa, 1000<br>João Pessoa — PB, 58030-000</div>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <span class="contact-item-icon">🕐</span>
+          <div>
+            <div class="contact-item-label">Horário</div>
+            <div class="contact-item-text">Seg–Sex, 9h às 18h</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Formulário de contato (Desafio Extra) -->
+      <div class="form-card">
+        <h3 style="font-size:1.25rem; margin-bottom: 1.5rem;">Envie uma mensagem</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="nome">Nome</label>
+            <input type="text" id="nome" placeholder="Seu nome completo" />
+          </div>
+          <div class="form-group">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" placeholder="seu@email.com" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="assunto">Assunto</label>
+          <input type="text" id="assunto" placeholder="Sobre o que deseja falar?" />
+        </div>
+        <div class="form-group">
+          <label for="mensagem">Mensagem</label>
+          <textarea id="mensagem" placeholder="Descreva seu projeto ou dúvida..."></textarea>
+        </div>
+        <button class="btn btn-primary" onclick="enviarForm()" style="width:100%; justify-content:center;">
+          Enviar mensagem →
+        </button>
+        <div class="success-msg" id="successMsg">
+          ✅ Mensagem enviada! Retornaremos em breve.
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <a href="/" class="footer-logo">Nexa<span>Digital</span></a>
+    <span>© 2025 NexaDigital. Todos os direitos reservados.</span>
+  </footer>
+
+  <script>
+    function enviarForm() {
+      const nome = document.getElementById('nome').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const mensagem = document.getElementById('mensagem').value.trim();
+
+      if (!nome || !email || !mensagem) {
+        alert('Por favor, preencha os campos obrigatórios: Nome, E-mail e Mensagem.');
+        return;
+      }
+
+      const msg = document.getElementById('successMsg');
+      msg.style.display = 'block';
+
+      // Limpa o formulário
+      ['nome','email','assunto','mensagem'].forEach(id => {
+        document.getElementById(id).value = '';
+      });
+    }
+  </script>
+
+</body>
+</html>
